@@ -56,6 +56,7 @@
 \newcommand*{\affiliation}[1]{\def\@affiliation{#1}}
 \newcommand*{\coverimage}[1]{\def\@coverimage{#1}}
 \newcommand*{\covertable}[1]{\def\@covertable{#1}}
+\newcommand*{\logo}[1]{\def\@logo{#1}}
 
 %% Scale the margins to be slightly smaller than default (.7)
 \geometry{a4paper,hscale=0.75,vscale=0.8}
@@ -70,8 +71,8 @@
     \RequirePackage{newpxtext}    % Palatino-like font...
     \RequirePackage{newpxmath}    % ...with support for mathematics
 
-    \newcommand{\titlestyle}{\fontfamily{RobotoSlab-TLF}\fontseries{light}\selectfont}
-    \newcommand{\largetitlestyle}{\fontfamily{RobotoSlab-TLF}\fontseries{thin}\selectfont}
+    \newcommand{\titlestyle}{\fontfamily{Arial}\fontseries{light}\selectfont}
+    \newcommand{\largetitlestyle}{\fontfamily{Arial}\fontseries{thin}\selectfont}
 \else
     %% If XeLaTeX or LuaLaTeX is set as the compiler, the TU Delft house style fonts are used (see https://www.tudelft.nl/huisstijl/bouwstenen/typografie).
     \RequirePackage[no-math]{fontspec} % Advanced font selection
@@ -81,8 +82,8 @@
     \setmathsf{Arial}
     \setmathtt{Arial}
 
-    \newfontfamily\titlestyle{Roboto Slab Light}
-    \newfontfamily\largetitlestyle{Roboto Slab Thin}
+    \newfontfamily\titlestyle{Arial}
+    \newfontfamily\largetitlestyle{Arial}
 \fi
 
 %% ----------------------------------------------------------------------
@@ -171,7 +172,7 @@
 
         %% Add the logo in the bottom left
         \node[above right=10mm] at (current page.south west) {%
-            \includegraphics[width=0.35\linewidth]{figures/logo-white.pdf}};
+            \includegraphics[width=1\linewidth]{\@logo}};
 
         %% Add the banner with the title, subtitle, subject and author(s)
         \node[below=2cm,fill=black!85,minimum width={\paperwidth},inner ysep=25pt,opacity=0.6,text opacity=1] at (current page.north) {%

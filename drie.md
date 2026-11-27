@@ -1,1 +1,3 @@
-# nog een hoofdstuk
+## nog een hoofdstuk
+
+Dit is een prachtig hoofdstuk

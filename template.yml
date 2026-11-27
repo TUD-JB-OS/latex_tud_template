@@ -44,6 +44,10 @@ options:
     type: string
     description: |
       Link to the article online as a footnote on the first page
+  - id: course_title
+    type: string
+    description: |
+      Title of the course or subject
   
   # TOC settings
   - id: showTOC
@@ -79,6 +83,7 @@ options:
     description: Render a separate full-bleed cover page before the title page.
   - id: cover_background_image
     type: file
+    default: figures/cover.jpg
     description: Full-page cover image (use a page-proportioned image to avoid distortion).
   - id: show_title_page
     type: boolean
@@ -88,13 +93,14 @@ options:
   # Logo settings
   - id: logo
     type: file
+    default: figures/logo-white.pdf
     description: |
-      Path to an optional logo image to be placed at the top of each page
+      Path to a logo image to be placed at the bottom of the cover
   - id: logo_width
     type: string
-    default: "1cm"
+    default: "1"
     description: |
-      Width of the logo image in cm (e.g. "10" for 10cm)
+      Width of the logo image in relative size (1 is original size)
 
   # Page settings
   - id: margin_top

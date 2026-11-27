@@ -30,18 +30,23 @@
 % Documenttitel: [- doc.title -]
 
 [# if options.projecttitle #]
-  \title{[-options.projecttitle-]},
+\title{[-options.projecttitle-]}
 [# elif doc.title #]
-  \title{[-doc.title-]},
+\title{[-doc.title-]}
 [# endif #]
 
 
-[# if project.subtitle #]
-  \subtitle: "[-project.subtitle-]",
-[# elif doc.subtitle #]
-  \subtitle: "[-doc.subtitle-]",
+[# if project.subtitle #] 
+\subtitle{[-project.subtitle-]}
+[# elif doc.subtitle #] 
+\subtitle{[-doc.subtitle-]}
 [# endif #]
 
+% TODO deze lijkt niet te werken, subtitle in doc wordt niet gerenderd
+
+[# if options.course_title #]
+\subject{AB1234}
+[# endif #]
 
 \author{\textsc{
 [#- for author in doc.authors #]
@@ -50,22 +55,33 @@
 }}
 
 
+
 % \subject{AB1234: Optional Course Name} % Cover only
 
-[# for affiliation in doc.affiliations #]
-\affil[[-affiliation.index-]]{[-affiliation.value.name-]}
-[# endfor #]
-[# if options.cover #]
-\coverimage{[- options.cover | replace('\\', '/') -]}
+% [# for affiliation in doc.affiliations #] 
+% \affil[[-affiliation.index-]]{[-affiliation.value.name-]}
+% [# endfor #]
+
+% cover_background_image heeft een default in de template.yml
+[# if options.cover_background_image #] 
+\coverimage{[- options.cover_background_image | replace('\\', '/') -]}
 [# endif #]
+
+[# if options.logo #]
+\logo{[- options.logo | replace('\\', '/') -]}
+[# endif #]
+
+[# if options.logo_width #]
+\logowidth{[- options.logo_width -]}
+[# endif #]
+
+
 % \coverimage{[#- if doc.cover #][- doc.cover -][#- else #]figures/cover.jpg[#- endif -#]} % Aspect ratio of 2:3 (portrait) recommended
 \definecolor{title}{HTML}{4884d6} % Color for cover title
 
 \makecover
 
-% \input{frontmatter/title-report}
-% \input{frontmatter/preface}
-[# if parts.abstract #]
+[# if parts.abstract #] % TODO wat is parts
 \begin{abstract}
 [-parts.abstract-]
 \end{abstract}
@@ -84,7 +100,9 @@
 \mainmatter
 
 
-[-CONTENT-]
+
+
+% [-CONTENT-] % dit is wat ik moet aanvulllen, content maakt niet uit, de articles worden automatisch ingevoegd om de een of andere reden?
 
 %% Prevent urls running into margins in bibliography
 % \setcounter{biburlnumpenalty}{7000}
