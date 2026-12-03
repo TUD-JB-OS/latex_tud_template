@@ -56,28 +56,26 @@
 
 
 
-% \subject{AB1234: Optional Course Name} % Cover only
-
-% [# for affiliation in doc.affiliations #] 
-% \affil[[-affiliation.index-]]{[-affiliation.value.name-]}
-% [# endfor #]
+[# if doc.affiliations #] 
+\affiliation{[-doc.affiliations-]}
+[# endif #]
 
 % cover_background_image heeft een default in de template.yml
-[# if options.cover_background_image #] 
+ % Aspect ratio of 2:3 (portrait) recommended
+[# if options.cover_background_image #]  
 \coverimage{[- options.cover_background_image | replace('\\', '/') -]}
 [# endif #]
 
-[# if options.logo #]
-\logo{[- options.logo | replace('\\', '/') -]}
+[# if options.logo_image#]
+\logo{[- options.logo_image | replace('\\', '/') -]}
 [# endif #]
 
 [# if options.logo_width #]
 \logowidth{[- options.logo_width -]}
 [# endif #]
 
-
-% \coverimage{[#- if doc.cover #][- doc.cover -][#- else #]figures/cover.jpg[#- endif -#]} % Aspect ratio of 2:3 (portrait) recommended
-\definecolor{title}{HTML}{4884d6} % Color for cover title
+\definecolor{title}{HTML}{[- options.title_color -]} % Color for cover title
+\definecolor{cover_text_color}{HTML}{[- options.cover_text_color -]}
 
 \makecover
 
@@ -102,7 +100,7 @@
 
 
 
-% [-CONTENT-] % dit is wat ik moet aanvulllen, content maakt niet uit, de articles worden automatisch ingevoegd om de een of andere reden?
+[-CONTENT-] % dit is wat ik moet aanvulllen, content maakt niet uit, de articles worden automatisch ingevoegd om de een of andere reden?
 
 %% Prevent urls running into margins in bibliography
 % \setcounter{biburlnumpenalty}{7000}

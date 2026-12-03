@@ -57,6 +57,7 @@
 \newcommand*{\coverimage}[1]{\def\@coverimage{#1}}
 \newcommand*{\covertable}[1]{\def\@covertable{#1}}
 \newcommand*{\logo}[1]{\def\@logo{#1}}
+\newcommand*{\logowidth}[1]{\def\@logowidth{#1}}
 
 %% Scale the margins to be slightly smaller than default (.7)
 \geometry{a4paper,hscale=0.75,vscale=0.8}
@@ -161,18 +162,18 @@
 
     %% Construct the cover page with Tikz
     \begin{tikzpicture}[overlay,remember picture]
-
+        \
         %% Add the cover image
         \node[above=0,inner sep=0] at (current page.south) {%
             \includegraphics[width=\paperwidth]{\@coverimage}};
 
         %% Add the affiliation on the left
         \node[rotate=90,below right=40mm and 3mm] at (current page.west) {%
-            \ifdefvoid{\@affiliation}{}{\color{white}\titlestyle\@affiliation}};
+            \ifdefvoid{\@affiliation}{}{\color{cover_text_color}\titlestyle\@affiliation}};
 
         %% Add the logo in the bottom left
         \node[above right=10mm] at (current page.south west) {%
-            \includegraphics[width=1\linewidth]{\@logo}};
+            \includegraphics[width=\@logowidth\linewidth]{\@logo}};
 
         %% Add the banner with the title, subtitle, subject and author(s)
         \node[below=2cm,fill=black!85,minimum width={\paperwidth},inner ysep=25pt,opacity=0.6,text opacity=1] at (current page.north) {%
@@ -181,7 +182,7 @@
                 \color{title}\raggedright\largetitlestyle\fontsize{50}{50}\selectfont%
                     \@title \\[0.5ex]
                 %% Format and add (optional) subtitle and subject
-                \color{white}\titlestyle\fontsize{22}{22}\selectfont%
+                \color{cover_text_color}\titlestyle\fontsize{22}{22}\selectfont%
                     \ifdefvoid{\@subtitle}{}{\@subtitle \\[2.5ex]}%
                     \ifdefvoid{\@subject}{}{\@subject \\[0.5ex]}
                 %% Format and add author or table of authors

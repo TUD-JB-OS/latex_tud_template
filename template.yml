@@ -35,6 +35,7 @@ doc:
     required: true
   - id: keywords
   - id: bibliography
+  - id: affiliations
 options:
   - id: projecttitle
     type: string
@@ -89,16 +90,26 @@ options:
     type: boolean
     default: true
     description: Render the regular title page after the optional cover.
+  - id: title_color
+    type: string
+    default: 4884d6
+    description: |
+      Color for the cover title in html format.
+  - id: cover_text_color
+    type: string
+    default: ffffff
+    description: |
+      Color all text except the title on the cover
     
   # Logo settings
-  - id: logo
+  - id: logo_image
     type: file
     default: figures/logo-white.pdf
     description: |
       Path to a logo image to be placed at the bottom of the cover
   - id: logo_width
-    type: string
-    default: "1"
+    type: number
+    default: 1
     description: |
       Width of the logo image in relative size (1 is original size)
 
@@ -165,10 +176,10 @@ parts:
     max_words: 500
   - id: acknowledgments
     description: >
-      You can this section to highlight support such as; collaborations, data
+      You can use this section to highlight support such as; collaborations, data
       sources, funding sources, broader
 
-      projects. This section will be places towards the end of the article with
+      projects. This section will be placed towards the end of the article with
       a subtitle - Acknowledgments.
 
 packages:

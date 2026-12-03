@@ -1,19 +1,20 @@
 # See docs at: https://mystmd.org/guide/frontmatter
+
 version: 1
 project: # dit is de doc, niet de project
   id: 2d37e930-95e0-4f59-8003-1860aadbc335
   title: My great project not title
   date: 2026-10-25
   subtitle: This is a very cool project that catches the attention
-  # affiliations: 
-  #   - affiliation 1
-  #   - affiliation 2
 
   # description:
   # keywords: []
   authors: 
-    - Costya van der Horst
-    - Erik Janssen
+    - Bob de Bouwer
+    - Nijntje
+  
+  affiliations: TU Delft
+
   # github:
   # To autogenerate a Table of Contents, run "myst init --write-toc"
   # toc:
@@ -26,10 +27,14 @@ project: # dit is de doc, niet de project
     - id: some_pdf
       format: pdf
       output: export/some_pdf.pdf
-      # cover_background_image: figures/cover.jpg
+      cover_background_image: figures/cover.jpg
       template: ./
       projecttitle: My great projecttitle
       subtitle: This is a great subtitle
+      logo_width: 0.35
+      cover_text_color: 2344ab
+
+      title_color: ff3300
 
 
       articles: # deze wordt nnerges anders gereferenced, dit zou dan content moeten zijn? Zou dit dan
@@ -38,9 +43,9 @@ project: # dit is de doc, niet de project
         - file: twee.md
           level: 0
         - file: drie.md
-          level: 1 # dit is waarom het een grotere index is
+          level: 0 # dit is waarom het een grotere index is
         - file: vier.md
-          level: 1
+          level: 0
 
 
 site:
@@ -48,3 +53,5 @@ site:
   # options:
   #   favicon: favicon.ico
   #   logo: site_logo.png
+
+
