@@ -51,7 +51,7 @@ options:
       Title of the course or subject
   
   # TOC settings
-  - id: showTOC
+  - id: showTOC #
     type: boolean
     default: true
     description: |
