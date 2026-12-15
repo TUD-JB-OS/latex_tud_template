@@ -51,16 +51,25 @@
 \RequirePackage{datetime}   % Change format of \today
 
 %% Establish commands for the subtitle, subject, affiliation, cover image and table of authors
+% cover settings
 \newcommand*{\subtitle}[1]{\def\@subtitle{#1}}
 \newcommand*{\subject}[1]{\def\@subject{#1}}
 \newcommand*{\affiliation}[1]{\def\@affiliation{#1}}
 \newcommand*{\coverimage}[1]{\def\@coverimage{#1}}
 \newcommand*{\covertable}[1]{\def\@covertable{#1}}
+
+% logo settings
 \newcommand*{\logo}[1]{\def\@logo{#1}}
 \newcommand*{\logowidth}[1]{\def\@logowidth{#1}}
 
+% margin settings
+% \newcommand*{\rightmargin}[1]{\def\@rightmargin{#1}}
+% \newcommand*{\bottommargin}[1]{\def\@bottommargin{#1}}
+% \newcommand*{\topmargin}[1]{\def\@topmargin{#1}}
+% \newcommand*{\leftmargin}[1]{\def\@leftmargin{#1}}
+
 %% Scale the margins to be slightly smaller than default (.7)
-\geometry{a4paper,hscale=0.75,vscale=0.8}
+% \geometry{a4paper,lmargin=\@leftmargin,rmargin=\@rightmargin,tmargin=\@topmargin,bmargin=\@bottommargin}
 
 %% ----------------------------------------------------------------------
 %%    Setting up the fonts

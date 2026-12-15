@@ -18,6 +18,7 @@ github: https://github.com/TUD-JB-OS/latex_template
 
 files:
   - template.tex
+  - front_title.tex
   - tudelft-report.cls
   - figures/logo-white.pdf
   - myst.yml
@@ -85,7 +86,7 @@ options:
   - id: cover_background_image
     type: file
     default: figures/cover.jpg
-    description: Full-page cover image (use a page-proportioned image to avoid distortion).
+    description: Full-page cover image (use a page-proportioned image to avoid distortion).  Aspect ratio of 2:3 (portrait) recommended
   - id: show_title_page
     type: boolean
     default: true

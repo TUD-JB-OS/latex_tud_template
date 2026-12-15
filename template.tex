@@ -14,6 +14,37 @@
 
 [- IMPORTS -]
 
+% definitions
+\definecolor{title}{HTML}{[- options.title_color -]} % Color for cover title
+\definecolor{cover_text_color}{HTML}{[- options.cover_text_color -]}
+\def\@authors{
+  [#- for author in doc.authors #]
+  [#- if not loop.first #] and [# endif #][-author.name-][# if not loop.last and not loop.first #], [# endif #]
+  [#- endfor -#]
+}
+
+% margins
+
+% [# if options.margin_top #]
+% \topmargin{[- options.margin_top -]}
+% [# endif #]
+
+% [# if options.margin_left #]
+% \leftmargin{[- options.margin_left -]}
+% [# endif #]
+
+% [# if options.margin_right #]
+% \rightmargin{[- options.margin_right -]}
+% [# endif #]
+
+% [# if options.margin_bottom #]
+% \bottommargin{[- options.margin_bottom -]}
+% [# endif #]
+
+\geometry{a4paper,lmargin=[- options.margin_left -],
+  rmargin=[- options.margin_right -],
+  tmargin=[- options.margin_top -],
+  bmargin=[- options.margin_bottom -]}
 
 
 %% ----------------------------------------------------------------------
@@ -24,10 +55,13 @@
 
 \frontmatter
 
-%% Define the main parameters
 
-% Projecttitel: [- project.title -]
-% Documenttitel: [- doc.title -]
+%%---------------------------------------------
+%% Define the main parameters
+%%---------------------------------------------
+
+%% document options
+
 
 [# if options.projecttitle #]
 \title{[-options.projecttitle-]}
@@ -45,23 +79,21 @@
 % TODO deze lijkt niet te werken, subtitle in doc wordt niet gerenderd
 
 [# if options.course_title #]
-\subject{AB1234}
+\subject{[- options.course_title -]}
 [# endif #]
 
 \author{\textsc{
-[#- for author in doc.authors #]
-  [#- if not loop.first #] and [# endif #][-author.name-][# if not loop.last and not loop.first #], [# endif #]
-[#- endfor -#]
+  \@authors
 }}
-
-
 
 [# if doc.affiliations #] 
 \affiliation{[-doc.affiliations-]}
 [# endif #]
 
-% cover_background_image heeft een default in de template.yml
- % Aspect ratio of 2:3 (portrait) recommended
+%-----
+% cover options
+%-----
+
 [# if options.cover_background_image #]  
 \coverimage{[- options.cover_background_image | replace('\\', '/') -]}
 [# endif #]
@@ -74,8 +106,6 @@
 \logowidth{[- options.logo_width -]}
 [# endif #]
 
-\definecolor{title}{HTML}{[- options.title_color -]} % Color for cover title
-\definecolor{cover_text_color}{HTML}{[- options.cover_text_color -]}
 
 \makecover
 
@@ -100,6 +130,8 @@
 %% ----------------------------------------------------------------------
 
 \mainmatter
+
+\input{front_title}
 
 
 [-CONTENT-] % dit is wat ik moet aanvulllen, content maakt niet uit, de articles worden automatisch ingevoegd om de een of andere reden?

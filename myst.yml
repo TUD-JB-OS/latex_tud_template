@@ -40,6 +40,11 @@ project: # dit is de doc, niet de project
       logo_width: 0.35
       cover_text_color: 2344ab
 
+      margin_left: 10cm
+      margin_top: 10cm
+      margin_right: 10cm
+      margin_bottom: 10cm
+
       title_color: ff3300
 
 
