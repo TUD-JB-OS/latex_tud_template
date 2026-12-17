@@ -55,18 +55,18 @@
 \newcommand*{\subtitle}[1]{\def\@subtitle{#1}}
 \newcommand*{\subject}[1]{\def\@subject{#1}}
 \newcommand*{\affiliation}[1]{\def\@affiliation{#1}}
-\newcommand*{\coverimage}[1]{\def\@coverimage{#1}}
+\newcommand*{\coverbackgroundimage}[1]{\def\@coverbackgroundimage{#1}}
 \newcommand*{\covertable}[1]{\def\@covertable{#1}}
+\newcommand*{\coverwidth}[1]{\def\@coverwidth{#1}}
 
 % logo settings
-\newcommand*{\logo}[1]{\def\@logo{#1}}
-\newcommand*{\logowidth}[1]{\def\@logowidth{#1}}
+\newcommand*{\coverlogoimage}[1]{\def\@coverlogoimage{#1}}
+\newcommand*{\coverlogowidth}[1]{\def\@coverlogowidth{#1}}
+\newcommand*{\coverbandopacity}[1]{\def\@coverbandopacity{#1}}
 
-% margin settings
-% \newcommand*{\rightmargin}[1]{\def\@rightmargin{#1}}
-% \newcommand*{\bottommargin}[1]{\def\@bottommargin{#1}}
-% \newcommand*{\topmargin}[1]{\def\@topmargin{#1}}
-% \newcommand*{\leftmargin}[1]{\def\@leftmargin{#1}}
+
+% \newcommand*{\titlepagelogoimage}[1]{\def\@titlepagelogoimage{#1}}
+% \newcommand*{\titlepagelogowidth}[1]{\def\@titlepagelogowidth{#1}}
 
 %% Scale the margins to be slightly smaller than default (.7)
 % \geometry{a4paper,lmargin=\@leftmargin,rmargin=\@rightmargin,tmargin=\@topmargin,bmargin=\@bottommargin}
@@ -174,7 +174,7 @@
         \
         %% Add the cover image
         \node[above=0,inner sep=0] at (current page.south) {%
-            \includegraphics[width=\paperwidth]{\@coverimage}};
+            \includegraphics[width=\@coverwidth]{\@coverbackgroundimage}};
 
         %% Add the affiliation on the left
         \node[rotate=90,below right=40mm and 3mm] at (current page.west) {%
@@ -182,10 +182,10 @@
 
         %% Add the logo in the bottom left
         \node[above right=10mm] at (current page.south west) {%
-            \includegraphics[width=\@logowidth\linewidth]{\@logo}};
+            \includegraphics[width=\@coverlogowidth\linewidth]{\@coverlogoimage}};
 
         %% Add the banner with the title, subtitle, subject and author(s)
-        \node[below=2cm,fill=black!85,minimum width={\paperwidth},inner ysep=25pt,opacity=0.6,text opacity=1] at (current page.north) {%
+        \node[below=2cm,fill=cover_band_color!85,minimum width={\paperwidth},inner ysep=25pt,opacity=\@coverbandopacity,text opacity=1] at (current page.north) {%
             \begin{minipage}{0.9\paperwidth}
                 %% Format and add the title
                 \color{title}\raggedright\largetitlestyle\fontsize{50}{50}\selectfont%

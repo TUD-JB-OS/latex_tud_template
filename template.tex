@@ -1,4 +1,4 @@
-\documentclass{tudelft-report}
+\documentclass[[- options.font_size -]pt]{tudelft-report}
 
 
 % const latexPath = filePath.replace(/\\/g, '/');
@@ -17,31 +17,25 @@
 % definitions
 \definecolor{title}{HTML}{[- options.title_color -]} % Color for cover title
 \definecolor{cover_text_color}{HTML}{[- options.cover_text_color -]}
-\def\@authors{
+\definecolor{cover_band_color}{HTML}{[- options.cover_band_color -]}
+
+\newcommand{\authors}{
   [#- for author in doc.authors #]
   [#- if not loop.first #] and [# endif #][-author.name-][# if not loop.last and not loop.first #], [# endif #]
   [#- endfor -#]
 }
 
+
+\newcommand{\titlepagelogoimage}{[- options.title_page_logo_image | replace('\\', '/') -]}
+\newcommand{\titlepagelogowidth}{[- options.title_page_logo_width -]}
+[# if options.link #]
+\newcommand{\linktexttitlepage}{An electronic version of this thesis is available at \url{[- options.link -]}}
+[# endif #]
+
+
 % margins
 
-% [# if options.margin_top #]
-% \topmargin{[- options.margin_top -]}
-% [# endif #]
-
-% [# if options.margin_left #]
-% \leftmargin{[- options.margin_left -]}
-% [# endif #]
-
-% [# if options.margin_right #]
-% \rightmargin{[- options.margin_right -]}
-% [# endif #]
-
-% [# if options.margin_bottom #]
-% \bottommargin{[- options.margin_bottom -]}
-% [# endif #]
-
-\geometry{a4paper,lmargin=[- options.margin_left -],
+\geometry{[- options.paper_size -],lmargin=[- options.margin_left -],
   rmargin=[- options.margin_right -],
   tmargin=[- options.margin_top -],
   bmargin=[- options.margin_bottom -]}
@@ -53,8 +47,11 @@
 
 \begin{document}
 
-\frontmatter
 
+\frontmatter
+[# if not options.show_page_numbers #]
+\pagenumbering{gobble}
+[# endif #]
 
 %%---------------------------------------------
 %% Define the main parameters
@@ -83,7 +80,7 @@
 [# endif #]
 
 \author{\textsc{
-  \@authors
+  \authors
 }}
 
 [# if doc.affiliations #] 
@@ -95,27 +92,43 @@
 %-----
 
 [# if options.cover_background_image #]  
-\coverimage{[- options.cover_background_image | replace('\\', '/') -]}
+\coverbackgroundimage{[- options.cover_background_image | replace('\\', '/') -]}
 [# endif #]
-
-[# if options.logo_image#]
-\logo{[- options.logo_image | replace('\\', '/') -]}
+[# if options.cover_logo_image#]
+\coverlogoimage{[- options.cover_logo_image | replace('\\', '/') -]}
 [# endif #]
-
-[# if options.logo_width #]
-\logowidth{[- options.logo_width -]}
+[# if options.cover_logo_width #]
+\coverlogowidth{[- options.cover_logo_width -]}
 [# endif #]
+[# if options.cover_width #]
+\coverwidth{[- options.cover_width -]}
+[# endif #]
+[# if options.cover_band_opacity#]
+\coverbandopacity{[- options.cover_band_opacity -]}
+[# endif #]
+% [# if options.title_page_logo_image #]
+% \titlepagelogoimage{[- options.title_page_logo_image  | replace('\\', '/')-]}
+% [# endif #]
+% [# if options.title_page_logo_width #]
+% \titlepagelogowidth{[- options.title_page_logo_width -]}
+% [# endif #]
 
-
+[# if options.show_cover #]
 \makecover
-
-[# if parts.abstract #] % TODO wat is parts
-\begin{abstract}
-[-parts.abstract-]
-\end{abstract}
 [# endif #]
 
-[# if options.showTOC #]
+[# if parts.abstract #]
+\chapter{abstract}
+
+[-parts.abstract-]
+
+[# endif #]
+
+[# if options.toc_depth #]
+\setcounter{tocdepth}{options.toc_depth} 
+[# endif #]
+
+[# if options.show_toc #]
 \tableofcontents
 [# endif #]
 
@@ -130,9 +143,17 @@
 %% ----------------------------------------------------------------------
 
 \mainmatter
+[# if not options.show_page_numbers #]
+\pagenumbering{gobble}
+[# endif #]
 
+[# if options.show_title_page #]
 \input{front_title}
+[# endif #]
 
+\chapter{sdf}
+\section{askdjfh}
+\subsection{sdfhkjsdhjfsdfsd}
 
 [-CONTENT-] % dit is wat ik moet aanvulllen, content maakt niet uit, de articles worden automatisch ingevoegd om de een of andere reden?
 

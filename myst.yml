@@ -37,15 +37,21 @@ project: # dit is de doc, niet de project
       template: ./
       projecttitle: My great projecttitle
       subtitle: This is a great subtitle
-      logo_width: 0.35
+      cover_logo_width: 0.35
       cover_text_color: 2344ab
 
-      margin_left: 10cm
-      margin_top: 10cm
-      margin_right: 10cm
-      margin_bottom: 10cm
+      margin_left: 2.5cm
+      margin_top: 2.5cm
+      margin_right: 2.5cm
+      margin_bottom: 2.5cm
 
       title_color: ff3300
+      # cover_width: 2cm
+      cover_band_color: ffffff
+      cover_band_opacity: 1
+      show_page_numbers: false
+      font_size: 10
+      title_page_logo_width: 0.25
 
 
       articles: # deze wordt nnerges anders gereferenced, dit zou dan content moeten zijn? Zou dit dan

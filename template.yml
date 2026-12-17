@@ -21,6 +21,7 @@ files:
   - front_title.tex
   - tudelft-report.cls
   - figures/logo-white.pdf
+  - figures/logo-black.pdf
   - myst.yml
 
 doc: 
@@ -52,34 +53,34 @@ options:
       Title of the course or subject
   
   # TOC settings
-  - id: showTOC #
+  - id: show_toc #
     type: boolean
     default: true
     description: |
       Whether to show the table of contents after the title page
-  - id: tocDepth
+  - id: toc_depth
     type: number
     default: 2
     description: |
       The depth of the table of contents (e.g. 2 for sections and subsections) 
 
   # Cover image settings
-  - id: cover
+  - id: cover # doesn't make sense for this temlpate
     type: file
     description: |
       Path to an optional image for the title page (e.g. "images/front.png")
   - id: cover_width
     type: string
-    default: "0.9\\linewidth"
+    default: "\\paperwidth"
     description: |
-      Width of the cover image (e.g. "8cm" for 8 centimeters, "0.9\linewidth" for 90% of the line width)
-  - id: cover_margin
+      Width of the cover image (e.g. "8cm" for 8 centimeters, "0.9\linewidth" for 90% of the line width or "\paperwidth for the full width of the paper")
+  - id: cover_margin # this one doesn't make sense for this template
     type: string
     default: "2em"
     description: |
       Vertical space between the title and the cover image (e.g. "2em" for 2em)
   # cover
-  - id: show_cover_full
+  - id: show_cover
     type: boolean
     default: true
     description: Render a separate full-bleed cover page before the title page.
@@ -101,14 +102,32 @@ options:
     default: ffffff
     description: |
       Color all text except the title on the cover
+  - id: cover_band_opacity
+    type: number
+    default: 0.6
+    description: The opacity of the band where the title and subtitle is printed on
+  - id: cover_band_color
+    type: string
+    default: "000000"
+    description: Color of the band where the title and subtitle is printed on
     
   # Logo settings
-  - id: logo_image
+  - id: cover_logo_image
     type: file
     default: figures/logo-white.pdf
     description: |
       Path to a logo image to be placed at the bottom of the cover
-  - id: logo_width
+  - id: cover_logo_width
+    type: number
+    default: 1
+    description: |
+      Width of the logo image in relative size (1 is original size)
+  - id: title_page_logo_image
+    type: file
+    default: figures/logo-black.pdf
+    description: |
+      Path to a logo image to be placed at the bottom of the titlepage
+  - id: title_page_logo_width
     type: number
     default: 1
     description: |
@@ -136,23 +155,23 @@ options:
     description: |
       Right margin of the page (e.g. "2.5cm" for 2.5 centimeters)
 
-  - id: papersize
+  - id: paper_size
     type: string
     default: "a4paper"
     description: |
       Paper size to be used (e.g. "a4" for A4 paper)
   
-  - id: show_pagenumbers
-    type: string
-    default: arabic
+  - id: show_page_numbers
+    type: boolean
+    default: true
     description: |
       Whether to show page numbers in the footer
   
-  - id: fontsize
+  - id: font_size
     type: number
-    default: 20
+    default: 10
     description: |
-      Font size to be used throughout the document (e.g. 12 for 12pt)
+      Font size to be used throughout the document (e.g. 12 for 12pt), the template only supports 10, 11 or 12
 
   # Extra information
   - id: extra_information
