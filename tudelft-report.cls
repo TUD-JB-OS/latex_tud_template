@@ -51,14 +51,25 @@
 \RequirePackage{datetime}   % Change format of \today
 
 %% Establish commands for the subtitle, subject, affiliation, cover image and table of authors
+% cover settings
 \newcommand*{\subtitle}[1]{\def\@subtitle{#1}}
 \newcommand*{\subject}[1]{\def\@subject{#1}}
 \newcommand*{\affiliation}[1]{\def\@affiliation{#1}}
-\newcommand*{\coverimage}[1]{\def\@coverimage{#1}}
+\newcommand*{\coverbackgroundimage}[1]{\def\@coverbackgroundimage{#1}}
 \newcommand*{\covertable}[1]{\def\@covertable{#1}}
+\newcommand*{\coverwidth}[1]{\def\@coverwidth{#1}}
+
+% logo settings
+\newcommand*{\coverlogoimage}[1]{\def\@coverlogoimage{#1}}
+\newcommand*{\coverlogowidth}[1]{\def\@coverlogowidth{#1}}
+\newcommand*{\coverbandopacity}[1]{\def\@coverbandopacity{#1}}
+
+
+% \newcommand*{\titlepagelogoimage}[1]{\def\@titlepagelogoimage{#1}}
+% \newcommand*{\titlepagelogowidth}[1]{\def\@titlepagelogowidth{#1}}
 
 %% Scale the margins to be slightly smaller than default (.7)
-\geometry{a4paper,hscale=0.75,vscale=0.8}
+% \geometry{a4paper,lmargin=\@leftmargin,rmargin=\@rightmargin,tmargin=\@topmargin,bmargin=\@bottommargin}
 
 %% ----------------------------------------------------------------------
 %%    Setting up the fonts
@@ -70,8 +81,8 @@
     \RequirePackage{newpxtext}    % Palatino-like font...
     \RequirePackage{newpxmath}    % ...with support for mathematics
 
-    \newcommand{\titlestyle}{\fontfamily{RobotoSlab-TLF}\fontseries{light}\selectfont}
-    \newcommand{\largetitlestyle}{\fontfamily{RobotoSlab-TLF}\fontseries{thin}\selectfont}
+    \newcommand{\titlestyle}{\fontfamily{Arial}\fontseries{light}\selectfont}
+    \newcommand{\largetitlestyle}{\fontfamily{Arial}\fontseries{thin}\selectfont}
 \else
     %% If XeLaTeX or LuaLaTeX is set as the compiler, the TU Delft house style fonts are used (see https://www.tudelft.nl/huisstijl/bouwstenen/typografie).
     \RequirePackage[no-math]{fontspec} % Advanced font selection
@@ -81,8 +92,8 @@
     \setmathsf{Arial}
     \setmathtt{Arial}
 
-    \newfontfamily\titlestyle{Roboto Slab Light}
-    \newfontfamily\largetitlestyle{Roboto Slab Thin}
+    \newfontfamily\titlestyle{Arial}
+    \newfontfamily\largetitlestyle{Arial}
 \fi
 
 %% ----------------------------------------------------------------------
@@ -160,27 +171,27 @@
 
     %% Construct the cover page with Tikz
     \begin{tikzpicture}[overlay,remember picture]
-
+        \
         %% Add the cover image
         \node[above=0,inner sep=0] at (current page.south) {%
-            \includegraphics[width=\paperwidth]{\@coverimage}};
+            \includegraphics[width=\@coverwidth]{\@coverbackgroundimage}};
 
         %% Add the affiliation on the left
         \node[rotate=90,below right=40mm and 3mm] at (current page.west) {%
-            \ifdefvoid{\@affiliation}{}{\color{white}\titlestyle\@affiliation}};
+            \ifdefvoid{\@affiliation}{}{\color{cover_text_color}\titlestyle\@affiliation}};
 
         %% Add the logo in the bottom left
         \node[above right=10mm] at (current page.south west) {%
-            \includegraphics[width=0.35\linewidth]{figures/logo-white.svg}};
+            \includegraphics[width=\@coverlogowidth\linewidth]{\@coverlogoimage}};
 
         %% Add the banner with the title, subtitle, subject and author(s)
-        \node[below=2cm,fill=black!85,minimum width={\paperwidth},inner ysep=25pt,opacity=0.6,text opacity=1] at (current page.north) {%
+        \node[below=2cm,fill=cover_band_color!85,minimum width={\paperwidth},inner ysep=25pt,opacity=\@coverbandopacity,text opacity=1] at (current page.north) {%
             \begin{minipage}{0.9\paperwidth}
                 %% Format and add the title
                 \color{title}\raggedright\largetitlestyle\fontsize{50}{50}\selectfont%
                     \@title \\[0.5ex]
                 %% Format and add (optional) subtitle and subject
-                \color{white}\titlestyle\fontsize{22}{22}\selectfont%
+                \color{cover_text_color}\titlestyle\fontsize{22}{22}\selectfont%
                     \ifdefvoid{\@subtitle}{}{\@subtitle \\[2.5ex]}%
                     \ifdefvoid{\@subject}{}{\@subject \\[0.5ex]}
                 %% Format and add author or table of authors

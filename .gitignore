@@ -3,7 +3,7 @@
 !.pixi/config.toml
 _build
 
-*.pdf
+export/*
 template.aux
 template.bbl
 template.bcf

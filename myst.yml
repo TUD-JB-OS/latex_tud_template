@@ -1,34 +1,69 @@
 # See docs at: https://mystmd.org/guide/frontmatter
+
 version: 1
-project:
+project: # dit is de doc, niet de project
   id: 2d37e930-95e0-4f59-8003-1860aadbc335
-  title: My great project
+  title: My great project not title
   date: 2026-10-25
+  subtitle: This is a very cool project that catches the attention
+
   # description:
   # keywords: []
   authors: 
-    - Freek Pols
-    - Erik Janssen
+    - Bob de Bouwer
+    - Nijntje
+  
+  affiliations: TU Delft
+
+  
+  # parts: 
+  #   abstract: "this is an abstract"
+
+
+
   # github:
   # To autogenerate a Table of Contents, run "myst init --write-toc"
-  toc:
-    - file: index.md
-    - file: twee.md
-    - file: drie.md
+  # toc:
+  #   - file: index.md
+  #   - file: twee.md
+  #   - file: drie.md
       
 
-  exports: 
+  exports:  # dit is de options
     - id: some_pdf
       format: pdf
       output: export/some_pdf.pdf
-      cover: figures/cover.jpg
+      cover_background_image: figures/cover.jpg
       template: ./
-      projecttitle: My great project
-      articles: 
+      projecttitle: My great projecttitle
+      subtitle: This is a great subtitle
+      cover_logo_width: 0.35
+      cover_text_color: 2344ab
+
+      margin_left: 2.5cm
+      margin_top: 2.5cm
+      margin_right: 2.5cm
+      margin_bottom: 2.5cm
+
+      title_color: ff3300
+      # cover_width: 2cm
+      cover_band_color: ffffff
+      cover_band_opacity: 1
+      show_page_numbers: false
+      font_size: 10
+      title_page_logo_width: 0.25
+
+
+      articles: # deze wordt nnerges anders gereferenced, dit zou dan content moeten zijn? Zou dit dan
+        - file: abstract.md
+          level: 0
         - file: index.md
+          level: 0
         - file: twee.md
           level: 0
         - file: drie.md
+          level: 0 # dit is waarom het een grotere index is
+        - file: vier.md
           level: 0
 
 
@@ -37,3 +72,5 @@ site:
   # options:
   #   favicon: favicon.ico
   #   logo: site_logo.png
+
+

@@ -1,4 +1,4 @@
-\documentclass{tudelft-report}
+\documentclass[[- options.font_size -]pt]{tudelft-report}
 
 
 % const latexPath = filePath.replace(/\\/g, '/');
@@ -14,6 +14,31 @@
 
 [- IMPORTS -]
 
+% definitions
+\definecolor{title}{HTML}{[- options.title_color -]} % Color for cover title
+\definecolor{cover_text_color}{HTML}{[- options.cover_text_color -]}
+\definecolor{cover_band_color}{HTML}{[- options.cover_band_color -]}
+
+\newcommand{\authors}{
+  [#- for author in doc.authors #]
+  [#- if not loop.first #] and [# endif #][-author.name-][# if not loop.last and not loop.first #], [# endif #]
+  [#- endfor -#]
+}
+
+
+\newcommand{\titlepagelogoimage}{[- options.title_page_logo_image | replace('\\', '/') -]}
+\newcommand{\titlepagelogowidth}{[- options.title_page_logo_width -]}
+[# if options.link #]
+\newcommand{\linktexttitlepage}{An electronic version of this thesis is available at \url{[- options.link -]}}
+[# endif #]
+
+
+% margins
+
+\geometry{[- options.paper_size -],lmargin=[- options.margin_left -],
+  rmargin=[- options.margin_right -],
+  tmargin=[- options.margin_top -],
+  bmargin=[- options.margin_bottom -]}
 
 
 %% ----------------------------------------------------------------------
@@ -22,56 +47,92 @@
 
 \begin{document}
 
+
 \frontmatter
+[# if not options.show_page_numbers #]
+\pagenumbering{gobble}
+[# endif #]
 
+%%---------------------------------------------
 %% Define the main parameters
+%%---------------------------------------------
 
-% Projecttitel: [- project.title -]
-% Documenttitel: [- doc.title -]
+%% document options
+
 
 [# if options.projecttitle #]
-  \title{[-options.projecttitle-]},
+\title{[-options.projecttitle-]}
 [# elif doc.title #]
-  \title{[-doc.title-]},
+\title{[-doc.title-]}
 [# endif #]
 
 
-[# if project.subtitle #]
-  \subtitle: "[-project.subtitle-]",
-[# elif doc.subtitle #]
-  \subtitle: "[-doc.subtitle-]",
+[# if project.subtitle #] 
+\subtitle{[-project.subtitle-]}
+[# elif doc.subtitle #] 
+\subtitle{[-doc.subtitle-]}
 [# endif #]
 
+% TODO deze lijkt niet te werken, subtitle in doc wordt niet gerenderd
+
+[# if options.course_title #]
+\subject{[- options.course_title -]}
+[# endif #]
 
 \author{\textsc{
-[#- for author in doc.authors #]
-  [#- if not loop.first #] and [# endif #][-author.name-][# if not loop.last and not loop.first #], [# endif #]
-[#- endfor -#]
+  \authors
 }}
 
-
-% \subject{AB1234: Optional Course Name} % Cover only
-
-[# for affiliation in doc.affiliations #]
-\affil[[-affiliation.index-]]{[-affiliation.value.name-]}
-[# endfor #]
-[# if options.cover #]
-\coverimage{[- options.cover | replace('\\', '/') -]}
+[# if doc.affiliations #] 
+\affiliation{[-doc.affiliations-]}
 [# endif #]
-% \coverimage{[#- if doc.cover #][- doc.cover -][#- else #]figures/cover.jpg[#- endif -#]} % Aspect ratio of 2:3 (portrait) recommended
-\definecolor{title}{HTML}{4884d6} % Color for cover title
 
+%-----
+% cover options
+%-----
+
+[# if options.cover_background_image #]  
+\coverbackgroundimage{[- options.cover_background_image | replace('\\', '/') -]}
+[# endif #]
+[# if options.cover_logo_image#]
+\coverlogoimage{[- options.cover_logo_image | replace('\\', '/') -]}
+[# endif #]
+[# if options.cover_logo_width #]
+\coverlogowidth{[- options.cover_logo_width -]}
+[# endif #]
+[# if options.cover_width #]
+\coverwidth{[- options.cover_width -]}
+[# endif #]
+[# if options.cover_band_opacity#]
+\coverbandopacity{[- options.cover_band_opacity -]}
+[# endif #]
+% [# if options.title_page_logo_image #]
+% \titlepagelogoimage{[- options.title_page_logo_image  | replace('\\', '/')-]}
+% [# endif #]
+% [# if options.title_page_logo_width #]
+% \titlepagelogowidth{[- options.title_page_logo_width -]}
+% [# endif #]
+
+[# if options.show_cover #]
 \makecover
-
-% \input{frontmatter/title-report}
-% \input{frontmatter/preface}
-[# if parts.abstract #]
-\begin{abstract}
-[-parts.abstract-]
-\end{abstract}
 [# endif #]
 
+[# if parts.abstract #]
+\chapter{abstract}
+
+[-parts.abstract-]
+
+[# endif #]
+
+[# if options.toc_depth #]
+\setcounter{tocdepth}{options.toc_depth} 
+[# endif #]
+
+[# if options.show_toc #]
 \tableofcontents
+[# endif #]
+
+
 %\listoffigures
 %\listoftables
 
@@ -82,9 +143,19 @@
 %% ----------------------------------------------------------------------
 
 \mainmatter
+[# if not options.show_page_numbers #]
+\pagenumbering{gobble}
+[# endif #]
 
+[# if options.show_title_page #]
+\input{front_title}
+[# endif #]
 
-[-CONTENT-]
+\chapter{sdf}
+\section{askdjfh}
+\subsection{sdfhkjsdhjfsdfsd}
+
+[-CONTENT-] % dit is wat ik moet aanvulllen, content maakt niet uit, de articles worden automatisch ingevoegd om de een of andere reden?
 
 %% Prevent urls running into margins in bibliography
 % \setcounter{biburlnumpenalty}{7000}
